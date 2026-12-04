@@ -4,6 +4,9 @@
 
 ### 变更
 
+- `data/profile/vibe-creating/`：氛围创作课程成课时——课时1「完整制作你的第一部漫画」（小说 → 4 页 10 格漫画草稿，工具元宝，按 AI 创意群最新教学方案拆四场景），旧 `hello-world.html` 移为课时2「关键格」并改名 `index.html`；两课时均补 `index.md`/`index.json` 双格式（场景 + 异常分支 + 验收标准），课程 README 补课时索引
+- `apps/qtcloud-course`：AI创意 课件指针改指课时1（`courses/vibe-creating/lessons/lesson1-hello-world.html`），summary/modules 同步为新产线四步
+
 - 移除子模块关联 `apps/qtclass`（quanttide/qtclass）：学员端不再挂在本域，课程未来先上架 `qtcloud-course-lite` 预览
 - 实验室子模块改名：`examples/default` → `examples/quanttide-course-lab`（仓 quanttide-laboratory-of-course-development → quanttide-course-lab）
 
