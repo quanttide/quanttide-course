@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：lite 链接去 `#`——hash 路由改路径路由（课程页 `/courses/<slug>`、课时页 `/lessons/<课程>/<课时>`），深链接靠 OSS `error_document = index.html` 兜底（IaC 已配，未改）
+
 - `data/profile`：结构与规则正本移到 README（层级树、课时文件构成、课件统一 `index.html`、上架路径规则、`index.html` 两种身份的区分）；CONTRIBUTING 只留基本动作与验收，结构章节改为指针；各课程 README 补一行非常规文件说明，删死链 blueprints 段
 
 - `apps/qtcloud-course`：lite 取消学员端（qtclass）外链，改站内完整入口——hash 路由三页（清单 `#/` → 课程页 `#/courses/<slug>` → 课时页 `#/courses/<slug>/lessons/<课时>`，课时页内嵌课件正文）；课程数据补全 `lessons[]`，AI编程 5 课时、AI创意 2 课时，共 10 份课件随 `sync-material.sh` 上站（此前只有第一课时）
