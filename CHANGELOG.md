@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `data/profile`：结构与规则正本移到 README（层级树、课时文件构成、课件统一 `index.html`、上架路径规则、`index.html` 两种身份的区分）；CONTRIBUTING 只留基本动作与验收，结构章节改为指针；各课程 README 补一行非常规文件说明，删死链 blueprints 段
+
 - `apps/qtcloud-course`：lite 取消学员端（qtclass）外链，改站内完整入口——hash 路由三页（清单 `#/` → 课程页 `#/courses/<slug>` → 课时页 `#/courses/<slug>/lessons/<课时>`，课时页内嵌课件正文）；课程数据补全 `lessons[]`，AI编程 5 课时、AI创意 2 课时，共 10 份课件随 `sync-material.sh` 上站（此前只有第一课时）
 
 - `data/profile/vibe-creating/`：氛围创作课程成课时——课时1「完整制作你的第一部漫画」（小说 → 4 页 10 格漫画草稿，工具元宝，按 AI 创意群最新教学方案拆四场景），旧 `hello-world.html` 移为课时2「关键格」并改名 `index.html`；两课时均补 `index.md`/`index.json` 双格式（场景 + 异常分支 + 验收标准），课程 README 补课时索引
