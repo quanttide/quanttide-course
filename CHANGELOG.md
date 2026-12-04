@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：lite 取消学员端（qtclass）外链，改站内完整入口——hash 路由三页（清单 `#/` → 课程页 `#/courses/<slug>` → 课时页 `#/courses/<slug>/lessons/<课时>`，课时页内嵌课件正文）；课程数据补全 `lessons[]`，AI编程 5 课时、AI创意 2 课时，共 10 份课件随 `sync-material.sh` 上站（此前只有第一课时）
+
 - `data/profile/vibe-creating/`：氛围创作课程成课时——课时1「完整制作你的第一部漫画」（小说 → 4 页 10 格漫画草稿，工具元宝，按 AI 创意群最新教学方案拆四场景），旧 `hello-world.html` 移为课时2「关键格」并改名 `index.html`；两课时均补 `index.md`/`index.json` 双格式（场景 + 异常分支 + 验收标准），课程 README 补课时索引
 - `apps/qtcloud-course`：AI创意 课件指针改指课时1（`courses/vibe-creating/lessons/lesson1-hello-world.html`），summary/modules 同步为新产线四步
 
