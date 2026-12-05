@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：产品站上线 **https://course.cloud.quanttide.com**（`site/v0.1.1`）——复用 2026-08 已存在的桶与 CDN（重复建域会报 `DomainAlreadyExist`，故 `deploy-site.yml` 只做上传与刷新，资源待 `terraform import` 纳管）；单页 no-cache、改文案重发 `site/*` tag 即生效
+- `apps/qtcloud-course`：修 CDN 证书过期——该域名原挂 `quanttide-wildcard-20260823` 证书（2026-11-21 到期），HTTPS 已两周不可用；重签 `course.cloud.quanttide.com`（到期 2027-03-05）并加 `reloadcmd` 自动续期，同时开 `https_force`（HTTP 301 → HTTPS）
 - `apps/qtcloud-course/src/site`：课程云产品站（单页静态 HTML，无构建）——首屏一句话 + 唯一入口「进去看课」；「现在有什么」用线上服务当前返回的真实数字（14 门课 / 36 课时 / 59 场景 / 27 段可读正文 / 11 条验收，并注明 36 个课时里只有 10 个有正文）；「内容怎么走」四层（内容 / 服务 / 端 / 交付）；「各端做到哪了」四段进度 + 版本；「版本从哪出去」渠道树，npm 与桌面版画成虚线未做。视觉沿用 product.cloud.quanttide.com（暖白底、墨绿标题、金棕点缀、细边框卡、胶囊、圆角进度条）
 - `apps/qtcloud-course/docs/dev-guide/roadmap.md`：记下技术栈决策——studio 保持 Flutter（一库覆盖 macOS/Windows/Linux/Web，桌面端直读写 `data/profile` 正本），provider 与 cli 计划换 TypeScript 但**未开工**；收益定义为「把内容模型搬进编译期」，顺序是先加 toolkit 的 TS 模型包、再搬 provider（dump 逐字段比对为验收判据）、最后搬 cli（阻塞在 `quanttide-agent` 缺 TS 实现）
 - `apps/qtcloud-course`：**CLI 接入课程服务**（`api` 子命令）——`courses` / `lessons <course>` / `scenes <lesson>` / `criteria <lesson>` 读，`get` / `put` / `delete` 单实体读写删；`put` 打印服务端保存后的实体。`ProviderClient` 按当前 API 重写（去 `/v1` 与 `/programs`），README 的 `import`/`export`（代码里早已不存在）换成 `api` 用法；顺带清掉 cargo fmt / clippy 既有 lint 债
