@@ -4,6 +4,10 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：**provider 数据与镜像分离**（0.1.1-alpha.6）——镜像只跑服务、不带课件数据；内容由 `seed --profile` 从课件事实源写入数据桶（OSS），部署流程在 Terraform Apply 后装载（`Load course content into OSS`）。顺带：CORS 放行站点跨源读、seed 固定课时 ID（`<课程目录>-<课时目录>`）与 `--overwrite` 重灌、课程按 ID 复用不改名
+- `apps/qtcloud-course`：**lite 课时正文接入课程服务**（beta.7）——有内容实体的课时按实体渲染（场景正文、卡住时的救援方案、场景级/课时级验收、判定方式与失败处置全部来自 API），无结构化源的成品课件仍整页嵌入 iframe；生产实习补挂 profile 已有课时「使用量潮第二大脑」，课程页不再空态
+- `quanttide-course-toolkit`：模型补内容承载（go/v0.1.0-alpha.4）——Scene 加 `body`（正文）/ `fallback`（救援方案）/ `sortOrder`（场景顺序），Lesson 加 `method` / `onFail`（验收配置）；契约 Schema + Fixture 同步，go/python/dart 三语言跟进
+
 - `data/profile/vibe-creating/`：课时1 加第 4 步「文字检查与精简」——AI 默认出图是文字配图（字幕、旁白替故事说话），出完图强制 AI 再思考一轮：遮住画面文字看故事还读不读得通，能用画面说的文字删掉、非留不可的对话压成一句；场景重排为 5 步（保存与发布变 Scene 5），验收标准补一条，`index.md`/`index.json`/课件三处同步
 - `apps/qtcloud-course`：AI创意 summary/modules 同步为五步（补「文字瘦身」）
 
