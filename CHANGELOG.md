@@ -4,6 +4,9 @@
 
 ### 变更
 
+- `data/profile/vibe-creating/`：课时1 加第 4 步「文字检查与精简」——AI 默认出图是文字配图（字幕、旁白替故事说话），出完图强制 AI 再思考一轮：遮住画面文字看故事还读不读得通，能用画面说的文字删掉、非留不可的对话压成一句；场景重排为 5 步（保存与发布变 Scene 5），验收标准补一条，`index.md`/`index.json`/课件三处同步
+- `apps/qtcloud-course`：AI创意 summary/modules 同步为五步（补「文字瘦身」）
+
 - `apps/qtcloud-course`：lite 链接去 `#`——hash 路由改路径路由（课程页 `/courses/<slug>`、课时页 `/lessons/<课程>/<课时>`），深链接靠 OSS `error_document = index.html` 兜底（IaC 已配，未改）
 
 - `data/profile`：结构与规则正本移到 README（层级树、课时文件构成、课件统一 `index.html`、上架路径规则、`index.html` 两种身份的区分）；CONTRIBUTING 只留基本动作与验收，结构章节改为指针；各课程 README 补一行非常规文件说明，删死链 blueprints 段
