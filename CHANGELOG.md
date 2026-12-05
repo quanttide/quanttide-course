@@ -4,6 +4,7 @@
 
 ### 变更
 
+- AI编程课五个课时新增「整理设计：一屏一件事」步骤（`lite/v0.1.0-beta.8`）：课时 1-3 与门店看板在实操（或拆解设计）之后插 5 分钟阶段，课时 4「拿出去」在课外执行加「排册」，五课时各补一条验收；思想是渐进式披露——像拍电影一样把访问路径分成有先后的几幕，一屏只讲一件事、只留一个主按钮，不加新功能只重排
 - `apps/qtcloud-course`：产品站上线 **https://course.cloud.quanttide.com**（`site/v0.1.1`）——复用 2026-08 已存在的桶与 CDN（重复建域会报 `DomainAlreadyExist`，故 `deploy-site.yml` 只做上传与刷新，资源待 `terraform import` 纳管）；单页 no-cache、改文案重发 `site/*` tag 即生效
 - `apps/qtcloud-course`：修 CDN 证书过期——该域名原挂 `quanttide-wildcard-20260823` 证书（2026-11-21 到期），HTTPS 已两周不可用；重签 `course.cloud.quanttide.com`（到期 2027-03-05）并加 `reloadcmd` 自动续期，同时开 `https_force`（HTTP 301 → HTTPS）
 - `apps/qtcloud-course/src/site`：课程云产品站（单页静态 HTML，无构建）——首屏一句话 + 唯一入口「进去看课」；「现在有什么」用线上服务当前返回的真实数字（14 门课 / 36 课时 / 59 场景 / 27 段可读正文 / 11 条验收，并注明 36 个课时里只有 10 个有正文）；「内容怎么走」四层（内容 / 服务 / 端 / 交付）；「各端做到哪了」四段进度 + 版本；「版本从哪出去」渠道树，npm 与桌面版画成虚线未做。视觉沿用 product.cloud.quanttide.com（暖白底、墨绿标题、金棕点缀、细边框卡、胶囊、圆角进度条）
