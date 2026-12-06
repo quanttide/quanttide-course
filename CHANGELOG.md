@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/lite`：**课时页改为一次一个场景**（`lite/v0.1.0-beta.13`）——原来整课场景竖排成一长页，现在一次只显示一个，点「做完这一步，下一步」推进，走完最后一个场景进收尾屏看验收标准；顶部一根分段进度条 + 「第 N / M 步」，「← 上一步」可回退
+- `apps/qtcloud-course/src/site`：**`site/v0.1.2`**——版本序列接回 `0.1.1` 之上（`0.1.0-alpha.1~4` 是误用的低版本号）
 - `apps/qtcloud-course/src/cli`：**`cli/v0.1.1-alpha.1`**——版本越过 crates.io 上 7 月的 `0.1.0`，包描述改为当前职责（读写课程服务）；注意 `cargo install` 默认仍装 `0.1.0`（cargo 跳过 pre-release），要装新版得 yank 老版本或发稳定版
 - `apps/qtcloud-course`：**清过时资料 + 修 lite 课件上传 bug**——删 341 行的 `workflow.md`（讲已不存在的六级树 Studio）、重写 `docs/dev-guide/index.md`（7 条死链 + 6 个不存在的模型文件）、重写 `architecture.md` 与 `src/site/README.md`、仓根 README 四行技术栈全改并补 lite 一节、`roadmap.md` 按真实基线重写；`deploy-lite.yml` 课件重传不再把 `dist/` 前缀写进桶路径，并清掉桶里 34 个 `dist/` 与 22 个 `preview/` 孤儿对象
 - 课程服务：5 门 0 课时的课从 `published` 降 `draft`（`career-development`、`course-development`、`data-engineering`、`english-language`、`vibe-working`）
