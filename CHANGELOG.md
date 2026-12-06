@@ -4,6 +4,7 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/site`：**站点按「课程云管课程」重做**（`site/v0.1.0-alpha.2`）——删掉照 qtcloud-product 抄来的「五组件四段进度条」与「串行四站发布图」（本仓是五个 scope 各自 tag 各自出口），平台组件降到页脚一行；内容链四段改三段（删「交付」与「救援方案」，后者场景实体里没有）；课程册改点阵，一格一个课时、长度即课时数，学员站有内容的课名可点；数字由 `scripts/gen-courses.mjs` 从课程服务生成 `src/data/courses.json`；反思归档 `docs/dev-guide/design-reflection-2026-12-06.md`
 - `apps/qtcloud-course`：**产品级版本起点 `0.1.0-alpha.1`**（新建 `VERSION`）——站点产品站按此版本发布（`site/v0.1.0-alpha.1`），站点版本卡读它
 - `apps/qtcloud-course/src/site`：**站点从单页改为 Vite + React 工程**，脚手架对齐 `qtcloud-product` 的 site——四屏各自一个组件与样式（数字 / 内容链 / 各端进度 / 发布顺序），进度图与发布图画成 SVG 并带窄屏紧凑版；新增 `scripts/gen-versions.mjs` 读仓内 package.json / Cargo.toml / pubspec.yaml / CHANGELOG 生成 `versions.json`，site 与 lite 吃同一份，版本不再两处手抄；`deploy-site.yml` 改为 npm ci → lint/test → build → 上传 dist → 刷 CDN
 - `apps/qtcloud-course/src/lite`：课程清单页脚加版本行（学员站与课程站点各自版本，同源读取），并回指 https://course.cloud.quanttide.com/
