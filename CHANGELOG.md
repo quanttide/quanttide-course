@@ -4,6 +4,7 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/cli`：**`cli/v0.1.1-alpha.1`**——版本越过 crates.io 上 7 月的 `0.1.0`，包描述改为当前职责（读写课程服务）；注意 `cargo install` 默认仍装 `0.1.0`（cargo 跳过 pre-release），要装新版得 yank 老版本或发稳定版
 - `apps/qtcloud-course`：**清过时资料 + 修 lite 课件上传 bug**——删 341 行的 `workflow.md`（讲已不存在的六级树 Studio）、重写 `docs/dev-guide/index.md`（7 条死链 + 6 个不存在的模型文件）、重写 `architecture.md` 与 `src/site/README.md`、仓根 README 四行技术栈全改并补 lite 一节、`roadmap.md` 按真实基线重写；`deploy-lite.yml` 课件重传不再把 `dist/` 前缀写进桶路径，并清掉桶里 34 个 `dist/` 与 22 个 `preview/` 孤儿对象
 - 课程服务：5 门 0 课时的课从 `published` 降 `draft`（`career-development`、`course-development`、`data-engineering`、`english-language`、`vibe-working`）
 - `apps/qtcloud-course/src/site`：**站点砍到一句话、一张图、一个入口**（`site/v0.1.0-alpha.4`）——删「内容怎么走」（服务 / 桶 / CLI 属内部环节）与页脚（平台组件与版本属开发侧），全页 51 字
