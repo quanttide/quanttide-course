@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：**清过时资料 + 修 lite 课件上传 bug**——删 341 行的 `workflow.md`（讲已不存在的六级树 Studio）、重写 `docs/dev-guide/index.md`（7 条死链 + 6 个不存在的模型文件）、重写 `architecture.md` 与 `src/site/README.md`、仓根 README 四行技术栈全改并补 lite 一节、`roadmap.md` 按真实基线重写；`deploy-lite.yml` 课件重传不再把 `dist/` 前缀写进桶路径，并清掉桶里 34 个 `dist/` 与 22 个 `preview/` 孤儿对象
+- 课程服务：5 门 0 课时的课从 `published` 降 `draft`（`career-development`、`course-development`、`data-engineering`、`english-language`、`vibe-working`）
 - `apps/qtcloud-course/src/site`：**站点砍到一句话、一张图、一个入口**（`site/v0.1.0-alpha.4`）——删「内容怎么走」（服务 / 桶 / CLI 属内部环节）与页脚（平台组件与版本属开发侧），全页 51 字
 - `apps/qtcloud-course/src/site`：**站点回到宣传站定位**（`site/v0.1.0-alpha.3`）——列具体课程是学员站的活，删掉课程册点阵与 `gen-courses.mjs`，改成一屏「一门课」结构示意（课程 ▸ 课时 ▸ 场景 + 验收标准），全页 147 字
 - 课程服务清掉旧 seed 残留：删 `prod`（20 课时）、`knowledge-work`、`big-data-intro` 三门孤儿课程与 `vibe-coding` 的 `less-1/less-2`、`data-engineering` 的 `less-7/less-8`，共 3 门课 / 28 个 `less-N` 课时 / 29 场景；清理后 11 门课 / 8 课时 / 36 场景，与 `data/profile` 的 11 个课程目录、8 个课时目录逐一对应
