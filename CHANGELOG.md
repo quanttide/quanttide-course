@@ -4,6 +4,9 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：**产品级版本起点 `0.1.0-alpha.1`**（新建 `VERSION`）——站点产品站按此版本发布（`site/v0.1.0-alpha.1`），站点版本卡读它
+- `apps/qtcloud-course/src/site`：**站点从单页改为 Vite + React 工程**，脚手架对齐 `qtcloud-product` 的 site——四屏各自一个组件与样式（数字 / 内容链 / 各端进度 / 发布顺序），进度图与发布图画成 SVG 并带窄屏紧凑版；新增 `scripts/gen-versions.mjs` 读仓内 package.json / Cargo.toml / pubspec.yaml / CHANGELOG 生成 `versions.json`，site 与 lite 吃同一份，版本不再两处手抄；`deploy-site.yml` 改为 npm ci → lint/test → build → 上传 dist → 刷 CDN
+- `apps/qtcloud-course/src/lite`：课程清单页脚加版本行（学员站与课程站点各自版本，同源读取），并回指 https://course.cloud.quanttide.com/
 - **「整理设计：一屏一件事」覆盖全部课时**（`lite/v0.1.0-beta.10`）：除 AI编程五课外，AI创意两课（重排分镜、收焦点）、职场入门（整理简报、整理名片）、课程开发（整理课程图）上了站；飞书协作、GitHub 协作、第二大脑、Zed 环境搭建的场景数据同步进课程服务（36 场景）
 - AI编程课五个课时新增「整理设计：一屏一件事」步骤（`lite/v0.1.0-beta.8`）：课时 1-3 与门店看板在实操（或拆解设计）之后插 5 分钟阶段，课时 4「拿出去」在课外执行加「排册」，五课时各补一条验收；思想是渐进式披露——像拍电影一样把访问路径分成有先后的几幕，一屏只讲一件事、只留一个主按钮，不加新功能只重排
 - `apps/qtcloud-course`：产品站上线 **https://course.cloud.quanttide.com**（`site/v0.1.1`）——复用 2026-08 已存在的桶与 CDN（重复建域会报 `DomainAlreadyExist`，故 `deploy-site.yml` 只做上传与刷新，资源待 `terraform import` 纳管）；单页 no-cache、改文案重发 `site/*` tag 即生效
