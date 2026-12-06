@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/site`：**站点回到宣传站定位**（`site/v0.1.0-alpha.3`）——列具体课程是学员站的活，删掉课程册点阵与 `gen-courses.mjs`，改成一屏「一门课」结构示意（课程 ▸ 课时 ▸ 场景 + 验收标准），全页 147 字
+- 课程服务清掉旧 seed 残留：删 `prod`（20 课时）、`knowledge-work`、`big-data-intro` 三门孤儿课程与 `vibe-coding` 的 `less-1/less-2`、`data-engineering` 的 `less-7/less-8`，共 3 门课 / 28 个 `less-N` 课时 / 29 场景；清理后 11 门课 / 8 课时 / 36 场景，与 `data/profile` 的 11 个课程目录、8 个课时目录逐一对应
 - `apps/qtcloud-course/src/site`：**站点按「课程云管课程」重做**（`site/v0.1.0-alpha.2`）——删掉照 qtcloud-product 抄来的「五组件四段进度条」与「串行四站发布图」（本仓是五个 scope 各自 tag 各自出口），平台组件降到页脚一行；内容链四段改三段（删「交付」与「救援方案」，后者场景实体里没有）；课程册改点阵，一格一个课时、长度即课时数，学员站有内容的课名可点；数字由 `scripts/gen-courses.mjs` 从课程服务生成 `src/data/courses.json`；反思归档 `docs/dev-guide/design-reflection-2026-12-06.md`
 - `apps/qtcloud-course`：**产品级版本起点 `0.1.0-alpha.1`**（新建 `VERSION`）——站点产品站按此版本发布（`site/v0.1.0-alpha.1`），站点版本卡读它
 - `apps/qtcloud-course/src/site`：**站点从单页改为 Vite + React 工程**，脚手架对齐 `qtcloud-product` 的 site——四屏各自一个组件与样式（数字 / 内容链 / 各端进度 / 发布顺序），进度图与发布图画成 SVG 并带窄屏紧凑版；新增 `scripts/gen-versions.mjs` 读仓内 package.json / Cargo.toml / pubspec.yaml / CHANGELOG 生成 `versions.json`，site 与 lite 吃同一份，版本不再两处手抄；`deploy-site.yml` 改为 npm ci → lint/test → build → 上传 dist → 刷 CDN
