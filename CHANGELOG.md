@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：**业务数据全部出仓进 OSS**。lite `lite/v0.1.0-rc.5`——10 门课与四段分级整份搬到学员站桶根 `/catalog.json`（no-cache），站点 `loadCatalog()` 拉取、取不到不回退副本，构建产物里已无课程名；provider `provider/v0.1.4`——视频课时源改读数据桶 `source/vibe-coding/`、目录与生产实习内容改读 `source/catalog/*.json`（去 go:embed 与字面量），仓内 `data/` 删除，`deploy-provider.yml` 的 seed 去掉 `--dir`。两个 tag 均已发布，Deploy Lite / Deploy Provider 全绿，线上 `/catalog.json` 200、`GET /courses` 从空数组恢复为 15 门课
+
 - `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.4`**——AI写作课示例分工改回（对齐课堂 `provider/v0.1.5` 口径）：课时 1 古代（皇城根下面摊 × 落难女帝，rc.3 误放的现代示例撤回，只留「改现代是课时 2 的事」）、课时 2 改现代（夜市面摊 × 落难女总裁，补「改到现代就是这三样」与两版一句话、现代版扩写段）、课时 3 改设定（撤回自由组合）；`lite.course.cloud.quanttide.com` 已刷新
 
 - `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.3`**——AI写作课示例改现代夜市摆摊 × 落难女总裁上线（课件由 CI `sync-material.sh` 从 profile 仓拉最新）；另修发布阻塞：仓级补设 `ALIYUN_ACCESS_KEY_ID/SECRET`（组织级密钥已失效，`InvalidAccessKeyId` 卡死 Terraform Init）
