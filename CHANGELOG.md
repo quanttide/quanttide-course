@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.3`**——AI写作课示例改现代夜市摆摊 × 落难女总裁上线（课件由 CI `sync-material.sh` 从 profile 仓拉最新）；另修发布阻塞：仓级补设 `ALIYUN_ACCESS_KEY_ID/SECRET`（组织级密钥已失效，`InvalidAccessKeyId` 卡死 Terraform Init）
+
 - `data/profile`：AI写作示例改为**现代夜市摆摊 × 落难女总裁**（课时1、课时2 共用同一示例，体现同一套骨架换壳后叙事逻辑一致），自由组合两个元素移到课时3（与约束卡同时生效）；课时1 场景1 改「看示例挑两个元素」，课时2 换壳表原壳与换法同步改现代，README/index 课程表同步
 - `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.2`**——AI创意清单 4 条改 6 条，加课时2.2（从一个情绪出发）与课时2.3（章末外检），摘要与模块同步阶段 2 口径
 - `data/profile`：AI创意加课时2.3「章末外检 · 三个人，三种讲法」（`vibe-creating/phase2-realworld/lesson3-external-check`）——立住「每章结束都要过一轮外部检验」：第一章的门是课时3（问哪里看不懂、收交集），第二章的门是 2.3（问你自己怎么讲、收离散）；交前自修 → 三位没看过且非同学的人 → 只问三问 → 记原话 → 数几种讲法 → 只改谁都没接到的格，改一轮重发，并与第一章那轮并排对照
