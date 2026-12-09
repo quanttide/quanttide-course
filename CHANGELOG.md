@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.4`**——AI写作课示例分工改回（对齐课堂 `provider/v0.1.5` 口径）：课时 1 古代（皇城根下面摊 × 落难女帝，rc.3 误放的现代示例撤回，只留「改现代是课时 2 的事」）、课时 2 改现代（夜市面摊 × 落难女总裁，补「改到现代就是这三样」与两版一句话、现代版扩写段）、课时 3 改设定（撤回自由组合）；`lite.course.cloud.quanttide.com` 已刷新
+
 - `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.3`**——AI写作课示例改现代夜市摆摊 × 落难女总裁上线（课件由 CI `sync-material.sh` 从 profile 仓拉最新）；另修发布阻塞：仓级补设 `ALIYUN_ACCESS_KEY_ID/SECRET`（组织级密钥已失效，`InvalidAccessKeyId` 卡死 Terraform Init）
 
 - `data/profile`：AI写作示例改为**现代夜市摆摊 × 落难女总裁**（课时1、课时2 共用同一示例，体现同一套骨架换壳后叙事逻辑一致），自由组合两个元素移到课时3（与约束卡同时生效）；课时1 场景1 改「看示例挑两个元素」，课时2 换壳表原壳与换法同步改现代，README/index 课程表同步
