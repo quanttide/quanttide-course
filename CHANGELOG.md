@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course`：**产品站桶改名 `qtcloud-course-admin` → `qtcloud-course-site`**（命名对齐同族 `-site` 后缀）。新桶建好后照搬旧桶的 12 个对象、网站托管（`index.html` / `404.html`）与 `Cache-Control: no-cache`；CDN 切源站按仓内惯例走私有回源——桶保持 private，加 `l2_oss_key`（`private_oss_auth=on`）与根路径改写 `^/$ → /index.html`，删掉不生效的 `oss_auth`、`set_req_host_header`（首次切换直接 403 的原因）；旧桶清空删除，`site/v0.1.3` Deploy Site 全绿，站点首页/404/静态资源/lite 全 200。资产清单 `qtcloud-asset` 同步改名
+
 - `apps/qtcloud-course`：**业务数据全部出仓进 OSS**。lite `lite/v0.1.0-rc.5`——10 门课与四段分级整份搬到学员站桶根 `/catalog.json`（no-cache），站点 `loadCatalog()` 拉取、取不到不回退副本，构建产物里已无课程名；provider `provider/v0.1.4`——视频课时源改读数据桶 `source/vibe-coding/`、目录与生产实习内容改读 `source/catalog/*.json`（去 go:embed 与字面量），仓内 `data/` 删除，`deploy-provider.yml` 的 seed 去掉 `--dir`。两个 tag 均已发布，Deploy Lite / Deploy Provider 全绿，线上 `/catalog.json` 200、`GET /courses` 从空数组恢复为 15 门课
 
 - `apps/qtcloud-course/src/lite`：**`lite/v0.1.0-rc.4`**——AI写作课示例分工改回（对齐课堂 `provider/v0.1.5` 口径）：课时 1 古代（皇城根下面摊 × 落难女帝，rc.3 误放的现代示例撤回，只留「改现代是课时 2 的事」）、课时 2 改现代（夜市面摊 × 落难女总裁，补「改到现代就是这三样」与两版一句话、现代版扩写段）、课时 3 改设定（撤回自由组合）；`lite.course.cloud.quanttide.com` 已刷新
