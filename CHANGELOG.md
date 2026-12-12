@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `data/profile`：**vibe-coding 按 2026-12-13 方案重整，四章 16 课全部成教案**——第一章四课（照着做 → 换壳 → 换到真店 → 拿出去），原「自己设计」课去掉，门店经营看板与真实门店 ERP 合并为课时 3（`phase1-intro/lesson3-store-erp`，`phase2-realworld/` 撤），末课判据改为「找到真人来玩」、宣传册与发账号退为可选手段；第二章四课 2.1 需求 → 2.2 意图 → 2.3 规格 → 2.4 实现（impl），一课一轮真人反馈，越往后换的验证人越远；第三章四课 GitHub 协作——挑错→issue、认领→PR、评审→合并、外部反馈进团队流程（连连看，班级共用仓库、教师为维护者）；第四章四课开仓库 → 一对一找人 → 接住反馈 → 陌生人闭环，最后一环必须真实陌生人；每课内置「验证三步走」（自核有证据 → 换人上手 → 只改卡点复测），不单设验证课；全部课时补齐 `index.md`＋`index.json`，与教案三件套一致
+
 - `apps/qtcloud-course`：**产品站桶改名 `qtcloud-course-admin` → `qtcloud-course-site`**（命名对齐同族 `-site` 后缀）。新桶建好后照搬旧桶的 12 个对象、网站托管（`index.html` / `404.html`）与 `Cache-Control: no-cache`；CDN 切源站按仓内惯例走私有回源——桶保持 private，加 `l2_oss_key`（`private_oss_auth=on`）与根路径改写 `^/$ → /index.html`，删掉不生效的 `oss_auth`、`set_req_host_header`（首次切换直接 403 的原因）；旧桶清空删除，`site/v0.1.3` Deploy Site 全绿，站点首页/404/静态资源/lite 全 200。资产清单 `qtcloud-asset` 同步改名
 
 - `apps/qtcloud-course`：**业务数据全部出仓进 OSS**。lite `lite/v0.1.0-rc.5`——10 门课与四段分级整份搬到学员站桶根 `/catalog.json`（no-cache），站点 `loadCatalog()` 拉取、取不到不回退副本，构建产物里已无课程名；provider `provider/v0.1.4`——视频课时源改读数据桶 `source/vibe-coding/`、目录与生产实习内容改读 `source/catalog/*.json`（去 go:embed 与字面量），仓内 `data/` 删除，`deploy-provider.yml` 的 seed 去掉 `--dir`。两个 tag 均已发布，Deploy Lite / Deploy Provider 全绿，线上 `/catalog.json` 200、`GET /courses` 从空数组恢复为 15 门课
