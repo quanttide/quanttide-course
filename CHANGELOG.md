@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `apps/qtcloud-course/src/lite`：**AI编程课上架课程云 Lite，16 课时上线**——课时清单（OSS 桶根 `/catalog.json`，不入仓）由 5 条改为 16 条、`material` 一律指向各课时的学生课件 `index.html`，`modules` 改为四章（为自己／为熟人／为团队／为陌生人）、摘要按四章一线重写；课件按落位规则同步到桶 `courses/vibe-coding/lessons/`（no-cache），CDN 已刷新。回读：线上 `catalog.json` 16 条、16 个课件 URL 全 200、课程页「课时 · 16」全列、课时页 iframe 渲染正常（9 步 / 3 条提示词 / 6 条验收）。站点代码未变，本轮不发版
+
 - `data/profile`：**vibe-coding 按 2026-12-13 方案重整，四章 16 课全部成教案**——第一章四课（照着做 → 换壳 → 换到真店 → 拿出去），原「自己设计」课去掉，门店经营看板与真实门店 ERP 合并为课时 3（`phase1-intro/lesson3-store-erp`，`phase2-realworld/` 撤），末课判据改为「找到真人来玩」、宣传册与发账号退为可选手段；第二章四课 2.1 需求 → 2.2 意图 → 2.3 规格 → 2.4 实现（impl），一课一轮真人反馈，越往后换的验证人越远；第三章四课 GitHub 协作——挑错→issue、认领→PR、评审→合并、外部反馈进团队流程（连连看，班级共用仓库、教师为维护者）；第四章四课开仓库 → 一对一找人 → 接住反馈 → 陌生人闭环，最后一环必须真实陌生人；每课内置「验证三步走」（自核有证据 → 换人上手 → 只改卡点复测），不单设验证课；全部课时补齐 `index.md`＋`index.json`，与教案三件套一致
 
 - `apps/qtcloud-course`：**产品站桶改名 `qtcloud-course-admin` → `qtcloud-course-site`**（命名对齐同族 `-site` 后缀）。新桶建好后照搬旧桶的 12 个对象、网站托管（`index.html` / `404.html`）与 `Cache-Control: no-cache`；CDN 切源站按仓内惯例走私有回源——桶保持 private，加 `l2_oss_key`（`private_oss_auth=on`）与根路径改写 `^/$ → /index.html`，删掉不生效的 `oss_auth`、`set_req_host_header`（首次切换直接 403 的原因）；旧桶清空删除，`site/v0.1.3` Deploy Site 全绿，站点首页/404/静态资源/lite 全 200。资产清单 `qtcloud-asset` 同步改名
