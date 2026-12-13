@@ -4,6 +4,8 @@
 
 ### 变更
 
+- `docs/bylaw`：**新增课程开发章程仓库**——挂 `quanttide-bylaw-of-course-development` 到 `docs/bylaw`，收录课程领域的根本规则与治理约定（README、index、myst 配置与许可）
+
 - `data/profile`：**vibe-coding 课件改为只留学员视角**——场景描述里含「教师」的句子整句不进课件，不再渲染教师视角的「难点／重点」块（数据仍留 json 供教案用），footer 改成给学员的一句话；16 份课件重新上传桶并刷 CDN，线上回读课件内「教师」零命中
 
 - `apps/qtcloud-course/src/lite`：**AI编程课上架课程云 Lite，16 课时上线**——课时清单（OSS 桶根 `/catalog.json`，不入仓）由 5 条改为 16 条、`material` 一律指向各课时的学生课件 `index.html`，`modules` 改为四章（为自己／为熟人／为团队／为陌生人）、摘要按四章一线重写；课件按落位规则同步到桶 `courses/vibe-coding/lessons/`（no-cache），CDN 已刷新。回读：线上 `catalog.json` 16 条、16 个课件 URL 全 200、课程页「课时 · 16」全列、课时页 iframe 渲染正常（9 步 / 3 条提示词 / 6 条验收）。站点代码未变，本轮不发版
