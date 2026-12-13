@@ -47,7 +47,7 @@
 - `apps/qtcloud-course`：**产品级版本起点 `0.1.0-alpha.1`**（新建 `VERSION`）——站点产品站按此版本发布（`site/v0.1.0-alpha.1`），站点版本卡读它
 - `apps/qtcloud-course/src/site`：**站点从单页改为 Vite + React 工程**，脚手架对齐 `qtcloud-product` 的 site——四屏各自一个组件与样式（数字 / 内容链 / 各端进度 / 发布顺序），进度图与发布图画成 SVG 并带窄屏紧凑版；新增 `scripts/gen-versions.mjs` 读仓内 package.json / Cargo.toml / pubspec.yaml / CHANGELOG 生成 `versions.json`，site 与 lite 吃同一份，版本不再两处手抄；`deploy-site.yml` 改为 npm ci → lint/test → build → 上传 dist → 刷 CDN
 - `apps/qtcloud-course/src/lite`：课程清单页脚加版本行（学员站与课程站点各自版本，同源读取），并回指 https://course.cloud.quanttide.com/
-- **"整理设计：一屏一件事"覆盖全部课时**（`lite/v0.1.0-beta.10`）：除 AI编程五课外，AI创意两课（重排分镜、收焦点）、职场入门（整理简报、整理名片）、课程开发（整理课程图）上了站；飞书协作、GitHub 协作、第二大脑、Zed 环境搭建的场景数据同步进课程服务（36 场景）
+- **"整理设计：一屏一件事"覆盖全部课时**（`lite/v0.1.0-beta.10`）：除 AI编程五课外，AI创意两课（重排分镜、收焦点）、职场入门（整理简报、整理名片）、课程研发（整理课程图）上了站；飞书协作、GitHub 协作、第二大脑、Zed 环境搭建的场景数据同步进课程服务（36 场景）
 - AI编程课五个课时新增"整理设计：一屏一件事"步骤（`lite/v0.1.0-beta.8`）：课时 1-3 与门店看板在实操（或拆解设计）之后插 5 分钟阶段，课时 4"拿出去"在课外执行加"排册"，五课时各补一条验收；思想是渐进式披露——像拍电影一样把访问路径分成有先后的几幕，一屏只讲一件事、只留一个主按钮，不加新功能只重排
 - `apps/qtcloud-course`：产品站上线 **https://course.cloud.quanttide.com**（`site/v0.1.1`）——复用 2026-08 已存在的桶与 CDN（重复建域会报 `DomainAlreadyExist`，故 `deploy-site.yml` 只做上传与刷新，资源待 `terraform import` 纳管）；单页 no-cache、改文案重发 `site/*` tag 即生效
 - `apps/qtcloud-course`：修 CDN 证书过期——该域名原挂 `quanttide-wildcard-20260823` 证书（2026-11-21 到期），HTTPS 已两周不可用；重签 `course.cloud.quanttide.com`（到期 2027-03-05）并加 `reloadcmd` 自动续期，同时开 `https_force`（HTTP 301 → HTTPS）
@@ -108,12 +108,12 @@
 - `apps/qtcloud-course`：新增 CLI 工具（blueprint 子命令）
 - `docs/gallery`：新增案例集子模块（多个客户案例分析）
 - `docs/specification`：新增规格文档子模块（考核、Assignment 等）
-- `data/context`：新增课程开发上下文子模块
+- `data/context`：新增课程研发上下文子模块
 - `data/intention`：新增产品意图子模块
 - `data/journal`：新增开发日志子模块
 - `data/brochure`：新增课程研发宣传册子模块（quanttide-brochure-of-course-development）
 - `docs/tutorial`：新增 Vibe Coding 教程子模块
-- `examples/default`：新增课程开发实验室（Rust/Python/Go 模拟程序）
+- `examples/default`：新增课程研发实验室（Rust/Python/Go 模拟程序）
 - `data/profile/git/`：Git 课程蓝图（分布式 vs 集中式，2 课时）
 - `data/profile/docker/`：Docker 课程蓝图（镜像 vs 容器，2 课时）
 
@@ -130,9 +130,9 @@
 - `apps/qtcloud-course`：课程云应用，含无状态 CLI（`blueprint` 子命令，`--input-path`/`--output-path` 参数）
 - `data/profile/git/`：Git 课程蓝图（分布式 vs 集中式，2 课时）
 - `data/profile/docker/`：Docker 课程蓝图（镜像 vs 容器，2 课时）
-- `docs/essay`：课程开发随笔（含《课程蓝图》一文）
-- `docs/tutorial`：课程开发教程（含蓝图方法论文档）
-- `examples/default`：课程开发实验室（Rust，通过 quanttide-agent 调用 DeepSeek）
+- `docs/essay`：课程研发随笔（含《课程蓝图》一文）
+- `docs/tutorial`：课程研发教程（含蓝图方法论文档）
+- `examples/default`：课程研发实验室（Rust，通过 quanttide-agent 调用 DeepSeek）
 - `.agents/skills/devops-contract`：发布管理技能
 - `.gitmodules` 子模块管理机制
 - CC BY 4.0 许可证
