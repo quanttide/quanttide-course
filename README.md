@@ -14,7 +14,7 @@
 | `data/brochure` | [quanttide-brochure-of-course-development](https://github.com/quanttide/quanttide-brochure-of-course-development) | 课程研发宣传册 |
 | `assets/courses/big-data` | [quanttide-course-of-big-data](https://github.com/quanttide/quanttide-course-of-big-data) | 大数据课程素材 |
 | `docs/essay` | [quanttide-essay-of-course-development](https://github.com/quanttide/quanttide-essay-of-course-development) | 课程开发随笔 |
-| `docs/bylaw` | [quanttide-bylaw-of-course-development](https://github.com/quanttide/quanttide-bylaw-of-course-development) | 课程开发章程 |
+| `docs/bylaw` | [quanttide-bylaw-of-course-development](https://github.com/quanttide/quanttide-bylaw-of-course-development) | 课程研发章程 |
 
 ## 许可
 
