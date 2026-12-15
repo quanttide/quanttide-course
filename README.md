@@ -13,6 +13,10 @@
 
 | `data/profile` | [quanttide-profile-of-course-development](https://github.com/quanttide/quanttide-profile-of-course-development) | 课程研发档案 |
 | `data/brochure` | [quanttide-brochure-of-course-development](https://github.com/quanttide/quanttide-brochure-of-course-development) | 课程研发宣传册 |
+| `data/roadmap` | [quanttide-roadmap-of-course-development](https://github.com/quanttide/quanttide-roadmap-of-course-development) | 课程研发路线图 |
+| `data/library` | [quanttide-library-of-course-development](https://github.com/quanttide/quanttide-library-of-course-development) | 课程研发资料库 |
+| `data/archive` | [quanttide-archive-of-course-development](https://github.com/quanttide/quanttide-archive-of-course-development) | 课程研发档案 |
+| `data/history` | [quanttide-history-of-course-development](https://github.com/quanttide/quanttide-history-of-course-development) | 课程研发历史 |
 | `assets/courses/big-data` | [quanttide-course-of-big-data](https://github.com/quanttide/quanttide-course-of-big-data) | 大数据课程素材 |
 | `docs/essay` | [quanttide-essay-of-course-development](https://github.com/quanttide/quanttide-essay-of-course-development) | 课程研发随笔 |
 | `docs/bylaw` | [quanttide-bylaw-of-course-development](https://github.com/quanttide/quanttide-bylaw-of-course-development) | 课程研发章程 |

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### 新增
+
+- 补 `data/roadmap`、`data/library`、`data/archive`、`data/history` 四个子模块（`quanttide-<资产>-of-course-development`），data 11 档位与 docs 6 档位补齐，README 子模块清单同步
+
 ### 变更
 
 - 移除子模块 `packages/quanttide-docs-toolkit`（与 `domains/quanttide-docs` 同仓多挂载，本仓不再保留），README 子模块清单同步
