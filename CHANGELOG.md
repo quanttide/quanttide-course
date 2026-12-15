@@ -4,6 +4,8 @@
 
 ### 新增
 
+- 真实数据迁移（经阿里云 CLI）：以 `data/profile` 档案为正本，课程云清理为 12 课 / 40 课时 / 226 场景 / 179 标准；`prod` 并入 `production-internship`、对外显示名统一 AI*；qtclass 新侧车上传（`course-meta` 12 条、`lesson-display` 36 条全部绑定 `lessonId`），cohorts/examples 外键迁成课程键；原对象备份 `_backup/2026-12-15/`；新增可重复脚本 `scripts/migrate-real-content.py`
+
 - 统一业务建模 0.3.0 收口：课程云 provider 补写入面鉴权（qtcloud-auth admin）、ETag 护栏、外键/唯一性校验与读缓存，定版 `provider/v0.2.0`；toolkit 定版 `go/v0.1.0`；qtclass provider 回灌为聚合课程云实体 + 应用侧侧车（新布局 `course-meta.json` / `lesson-display.json`），旧课程文件退出事实源；父仓新增 guard CI（钉版一致 + 内容键一致性）
 
 - 统一 qtclass 与 qtcloud-course 业务建模（ROADMAP 0.3.0）：阶段 1 键统一落地——`vibe-coding` 显示名统一「AI编程」、`prod` 迁 `production-internship`、`lessons`/`cohorts`/`examples` 外键改绑课程键；新增 `scripts/check-content.py` 与 provider 夹具一致性测试；阶段 2 决策落文档（元数据/`online`/微专业/课时正文归置，`level` 保留为标准字段并明确映射）

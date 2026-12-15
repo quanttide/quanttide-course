@@ -37,6 +37,14 @@
 - [x] **文档同步**：两仓 CHANGELOG / API 参考 / data-model / provider README / 本路线图
 - [x] **第二消费者接入**：当前无第二个消费者（条件未触发，无动作；契约已稳定可接）
 
+## 0.4.0 — 真实数据迁移（已完成）
+
+- [x] **档案为正本清理课程云**：仅保留 `data/profile` 12 门课程（丢弃 knowledge-work / big-data-intro）；课时按档案 index.json 重建为 40 条（含生产实习四周任务），统一 ID `<course>-<leaf>` 与清洗后标题；场景 226 条、验收标准 179 条同步重建
+- [x] **D2/D3**：`prod` 并入 `production-internship`（四周任务 4 条，旧 20 条与第二大脑旧条目归档）；对外显示名统一 AI编程 / AI创意 / AI办公 / AI写作 / 生产实习
+- [x] **D6**：Studio 编排按云上实体重建（vibe-coding 四章 16 课、production-internship 四周任务 4 课；data-engineering 档案无课时为空）
+- [x] **qtclass 侧车**：生成并上传 `course/course-meta.json`（12 条）与 `course/lesson-display.json`（36 条，Lite 5 门全覆盖、全部绑定 `lessonId`，无 title 兜底）；cohorts/examples 外键迁成课程键；旧三文件保留待回滚
+- [x] **验证与备份**：原 OSS 对象备份到 `_backup/2026-12-15/`；回读新对象本地跑 provider：Lite 5 课 / 36 课时 / 4 班级 / 2 示例 / 10 任务，Studio 3 课；`check-content.py --cloud` 通过；仓库快照同步到新侧车
+
 ## 已完成（0.2.0）
 
 - [x] toolkit go 定契约：确认 `go/v0.1.0-beta.1` 为统一契约基线（`Course` id/title/name/level/description、`Lesson` title/id/courseId/content），不加回 `status` / `sortOrder`

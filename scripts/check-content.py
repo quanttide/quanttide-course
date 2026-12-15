@@ -27,7 +27,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_keyset(base, name, cloud_keys):
+def check_keyset(base, name, cloud_keys=None):
     errors = []
     meta = load(base / "course/course-meta.json")
     displays = load(base / "course/lesson-display.json")
@@ -77,8 +77,14 @@ def main():
         print(f"提示: 未找到课程云清单 {cloud_path}，跳过键集子集检查", file=sys.stderr)
 
     errors = []
-    for base, name in [(QTCLASS_CONTENT, "content 快照"), (SAMPLE_CONTENT, "sample-content")]:
-        errs, keys = check_keyset(base, name, cloud_keys)
+    # 内容快照对真实课程云清单；合成夹具对它自己的 cloud/ 导出
+    sample_cloud = SAMPLE_CONTENT / "cloud/courses.json"
+    sample_keys = cloud_keys_from(sample_cloud) if sample_cloud.exists() else None
+    for base, name, ck in [
+        (QTCLASS_CONTENT, "content 快照", cloud_keys),
+        (SAMPLE_CONTENT, "sample-content", sample_keys),
+    ]:
+        errs, keys = check_keyset(base, name, ck)
         errors.extend(errs)
         print(f"{name}: {len(keys)} 个课程键")
 
