@@ -4,6 +4,12 @@
 
 ### 变更
 
+- `data/profile`：**生产实习课程需求与意图各成一份文档**——`production-internship/requirements.md` 记企业侧六类生产问题、五项能力要求与三项待澄清边界，`production-internship/intent.md` 记四层教学意图、四项职能与 FDE 定位；README 列出三份文档入口，计划与规则仍以 `syllabus.md` 为正本
+
+- `data/profile`：**生产实习课程说明分拆为独立文件**——Phase 结构、作业提交与评分、结课与证明、课时资料迁至 `production-internship/syllabus.md`（规划正本），`README.md` 只留课程简介与指向 syllabus.md 的入口
+
+- `data/profile`：**第二大脑实操课从生产实习降级迁入 DevOps 工程**——`production-internship/lesson1-second-brain/` 用 `git mv` 迁至 `devops-engineering/lesson2-second-brain/`（课时序号重置为 2），`index.md`／`index.json` 标题改为“DevOps 工程 — 课时2：使用量潮第二大脑”；DevOps 工程 README 补课时索引，生产实习 README 与根 README 课程清单同步
+
 - `docs/bylaw`：**新增课程评价标准章程**——章程仓落地 `courses/criteria.md`，18 条分五章：总则（对象退回章末检验与结课检验的执行与达成，目标与对象分离）、评价维度（检验执行、评审者外移、预判写定、不再误判）、评价准则（表述形式、表述依据、可指认、停止条件）、验证程序（程序援用课时章程、通过条件与四项验收）、附则（与课时章程分工、效力）；同仓名词与引号口径统一（判据更名评价准则、收尾轮更名章末检验与结课检验、引号改用弯引号），沉淀维护指南 CONTRIBUTING 与 AGENTS、README 补项目结构，index 与 myst 目录挂入口；bylaw 仓发 v0.1.0、v0.1.1
 
 - `docs/handbook`：**评价标准重写为零上下文书面叙事**——按“成果为何不能证明学习 → 过程完备性的四类痕迹 → 弹性的保留 → 判断能力在验证中形成 → 修订工具”独立成文，通篇不引用、不解释章程，评价口径自含；README 定位句同步
