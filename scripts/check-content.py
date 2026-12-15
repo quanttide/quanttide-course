@@ -20,6 +20,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QTCLASS_CONTENT = ROOT / "apps/qtclass/tests/fixtures/content"
 SAMPLE_CONTENT = ROOT / "apps/qtclass/tests/fixtures/sample-content"
+PROFILE = ROOT / "data/profile"
 DEFAULT_CLOUD = ROOT / "apps/qtcloud-course/src/lite/public/courses.json"
 
 
@@ -58,6 +59,21 @@ def check_keyset(base, name, cloud_keys=None):
     return errors, keys
 
 
+def check_profile_json():
+    """档案 data/profile 下的 JSON 必须严格合法：seed / 迁移脚本 / 其他消费者都会读。"""
+    errors = []
+    if not PROFILE.exists():
+        return errors, 0
+    count = 0
+    for p in sorted(PROFILE.rglob("*.json")):
+        count += 1
+        try:
+            json.loads(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"profile JSON 非法: {p.relative_to(ROOT)}: {e}")
+    return errors, count
+
+
 def cloud_keys_from(path):
     data = load(path)
     courses = data["courses"] if isinstance(data, dict) else data
@@ -77,6 +93,9 @@ def main():
         print(f"提示: 未找到课程云清单 {cloud_path}，跳过键集子集检查", file=sys.stderr)
 
     errors = []
+    profile_errs, profile_count = check_profile_json()
+    errors.extend(profile_errs)
+    print(f"profile JSON: {profile_count} 个文件")
     # 内容快照对真实课程云清单；合成夹具对它自己的 cloud/ 导出
     sample_cloud = SAMPLE_CONTENT / "cloud/courses.json"
     sample_keys = cloud_keys_from(sample_cloud) if sample_cloud.exists() else None

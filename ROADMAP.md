@@ -1,6 +1,6 @@
 # ROADMAP
 
-> 意图：统一 qtclass 与 qtcloud-course 的业务建模，让 qtclass 逐渐依赖 qtcloud-course 为底层（内容实体归课程云，展示投影与班级/任务留 qtclass）。
+> 意图：统一 qtclass 与 qtcloud-course 的业务建模，让 qtclass 依赖 qtcloud-course 为底层（课程云 OSS 为内容唯一事实源、qtcloud-course 以 API 提供；展示投影与班级/任务留 qtclass 应用侧）。
 
 ## 阶段 1 · 键统一与一致性守卫（不切底层）
 
@@ -36,6 +36,13 @@
 - [x] **一致性守卫进 CI**：新增父仓 `.github/workflows/guard.yml`（`scripts/check-toolkit-pin.sh` + `scripts/check-content.py` + provider 夹具测试）
 - [x] **文档同步**：两仓 CHANGELOG / API 参考 / data-model / provider README / 本路线图
 - [x] **第二消费者接入**：当前无第二个消费者（条件未触发，无动作；契约已稳定可接）
+
+## 0.5.0 — 课程云存储为唯一事实源（已完成）
+
+- [x] **依赖方式定案**：课程云 OSS 是课程内容实体（Course / Lesson / Scene / Criterion）的唯一事实源；qtcloud-course 通过 API（`<API_BASE>/qtcloud-course` 的 `/courses` `/lessons`）提供给 qtclass，qtclass 不直读课程云桶；qtclass 桶只留应用侧侧车、班级、报名与任务
+- [x] **回灌上线**：qtclass `provider/v0.3.0` + `lite/v0.5.9` + `studio/v0.2.4` 同批发布（含 GitHub Release）；线上验收 `/qtclass/content` 5 课 / 24 课时（全部课程键），`/courses` 3 课（data-engineering / production-internship / vibe-coding）
+- [x] **旧副本清理**：qtclass 桶 `course/{courses,lite-courses,lessons}.json` 删除（备份 `_backup/2026-12-15/`）；qtclass 测试夹具旧内容文件清理；课程云桶 `source/` 旧 seed 素材归档到 `_backup/2026-12-15/source/`
+- [x] **数据维护链路收口**：课程云 `deploy-provider.yml` 去掉自动 `seed --overwrite`（tag 只发服务，避免发版隐式覆盖生产数据）；`data/profile` 38 个非法 JSON 修复，`scripts/check-content.py` 增加档案 JSON 合法性校验；qtclass 文档与路线图同步
 
 ## 0.4.0 — 真实数据迁移（已完成）
 

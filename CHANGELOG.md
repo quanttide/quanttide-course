@@ -4,6 +4,9 @@
 
 ### 新增
 
+- 课程云存储作为内容唯一事实源落地：qtclass `provider/v0.3.0` + `lite/v0.5.9` + `studio/v0.2.4` 同批发布并上线——qtclass 经 qtcloud-course API（`/courses` `/lessons`）读取内容实体，qtclass 桶只留应用侧侧车/班级/报名/任务；线上 `/qtclass/content` 5 课 / 24 课时、`/courses` 3 课；qtclass 桶旧 `course/{courses,lite-courses,lessons}.json` 与课程云桶旧 `source/` 素材归档后清理（备份 `_backup/2026-12-15/`）
+- 数据维护链路收口：课程云 `deploy-provider.yml` 去掉自动 `seed --overwrite`（tag 只发服务）；`data/profile` 38 个非法 JSON 转义修复，`scripts/check-content.py` 增加档案 JSON 校验；qtclass 测试夹具与文档同步新模型
+
 - 课堂上架白名单：qtclass provider `/content` 按侧车过滤（课程 `course-meta.online`、课时 `lesson-display` 存在且 `status=published`），无投影/draft 不下发；档案新增 12 条 vibe-coding 课时默认 draft（课堂 5 课 / 24 课时上架，Studio 仍看云全量）
 - 真实数据迁移（经阿里云 CLI）：以 `data/profile` 档案为正本，课程云清理为 12 课 / 40 课时 / 226 场景 / 179 标准；`prod` 并入 `production-internship`、对外显示名统一 AI*；qtclass 新侧车上传（`course-meta` 12 条、`lesson-display` 36 条全部绑定 `lessonId`），cohorts/examples 外键迁成课程键；原对象备份 `_backup/2026-12-15/`；新增可重复脚本 `scripts/migrate-real-content.py`
 
