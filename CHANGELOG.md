@@ -4,6 +4,8 @@
 
 ### 新增
 
+- 统一 provider 数据模型：qtcloud-course provider 钉 toolkit `go/v0.1.0-beta.1`，修课时列表顺序不确定（按 ID 数值升序）、清 `sortOrder` 残留，provider API 文档与 `data-model.md` 同步；`apps/qtclass` 指针同步远端 main（provider 已重写为仓内自持内容服务，不再依赖课程 toolkit，旧 alpha.3 迁移改动作废）
+
 - 补 `data/roadmap`、`data/library`、`data/archive`、`data/history` 四个子模块（`quanttide-<资产>-of-course-development`），data 11 档位与 docs 6 档位补齐，README 子模块清单同步
 
 ### 变更
