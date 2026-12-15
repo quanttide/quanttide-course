@@ -4,6 +4,7 @@
 
 ### 新增
 
+- 课堂上架白名单：qtclass provider `/content` 按侧车过滤（课程 `course-meta.online`、课时 `lesson-display` 存在且 `status=published`），无投影/draft 不下发；档案新增 12 条 vibe-coding 课时默认 draft（课堂 5 课 / 24 课时上架，Studio 仍看云全量）
 - 真实数据迁移（经阿里云 CLI）：以 `data/profile` 档案为正本，课程云清理为 12 课 / 40 课时 / 226 场景 / 179 标准；`prod` 并入 `production-internship`、对外显示名统一 AI*；qtclass 新侧车上传（`course-meta` 12 条、`lesson-display` 36 条全部绑定 `lessonId`），cohorts/examples 外键迁成课程键；原对象备份 `_backup/2026-12-15/`；新增可重复脚本 `scripts/migrate-real-content.py`
 
 - 统一业务建模 0.3.0 收口：课程云 provider 补写入面鉴权（qtcloud-auth admin）、ETag 护栏、外键/唯一性校验与读缓存，定版 `provider/v0.2.0`；toolkit 定版 `go/v0.1.0`；qtclass provider 回灌为聚合课程云实体 + 应用侧侧车（新布局 `course-meta.json` / `lesson-display.json`），旧课程文件退出事实源；父仓新增 guard CI（钉版一致 + 内容键一致性）

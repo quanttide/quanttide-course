@@ -430,13 +430,14 @@ def main():
                     "do": pl["description"],
                     "blocks": [],
                 }]
+            # 档案新增课时默认未上架（draft）：课堂货架由侧车逐条放行
             d = {
                 "lessonId": l["id"],
                 "course": key,
                 "name": l["id"],
                 "title": l["title"],
                 "description": pl["description"],
-                "status": "published",
+                "status": "draft",
                 "phase": pl.get("phase", ""),
                 "steps": steps,
             }

@@ -43,6 +43,7 @@
 - [x] **D2/D3**：`prod` 并入 `production-internship`（四周任务 4 条，旧 20 条与第二大脑旧条目归档）；对外显示名统一 AI编程 / AI创意 / AI办公 / AI写作 / 生产实习
 - [x] **D6**：Studio 编排按云上实体重建（vibe-coding 四章 16 课、production-internship 四周任务 4 课；data-engineering 档案无课时为空）
 - [x] **qtclass 侧车**：生成并上传 `course/course-meta.json`（12 条）与 `course/lesson-display.json`（36 条，Lite 5 门全覆盖、全部绑定 `lessonId`，无 title 兜底）；cohorts/examples 外键迁成课程键；旧三文件保留待回滚
+- [x] **课堂上架白名单**：`/content` 按侧车过滤（`course-meta.online=true` 且 `lesson-display` 存在、`status=published`）；无投影或 draft 不下发；档案新增的 vibe-coding 12 条课时默认 draft，课堂可见 5 课 / 24 课时
 - [x] **验证与备份**：原 OSS 对象备份到 `_backup/2026-12-15/`；回读新对象本地跑 provider：Lite 5 课 / 36 课时 / 4 班级 / 2 示例 / 10 任务，Studio 3 课；`check-content.py --cloud` 通过；仓库快照同步到新侧车
 
 ## 已完成（0.2.0）
