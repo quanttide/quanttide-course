@@ -7,6 +7,7 @@
 | 路径 | 仓库 | 说明 |
 |---|---|---|
 | `apps/qtcloud-course` | [qtcloud-course](https://github.com/quanttide/qtcloud-course) | 课程云应用 |
+| `apps/qtclass` | [qtclass](https://github.com/quanttide/qtclass) | 量潮课堂 |
 | `apps/qtcloud` | [qtcloud](https://github.com/quanttide/qtcloud) | 量潮云门户与 lite |
 | `packages/default` | [quanttide-course-toolkit](https://github.com/quanttide/quanttide-course-toolkit) | 课程研发工具包 |
 | `packages/quanttide-docs-toolkit` | [quanttide-docs-toolkit](https://github.com/quanttide/quanttide-docs-toolkit) | 文档工程工具包 |
