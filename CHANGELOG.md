@@ -20,6 +20,8 @@
 
 ### 变更
 
+- `data/profile`：**发 v0.1.1**——清理与平台重合的课程档案（只保留 `production-internship/`），修复 38 个 `index.json` 非法转义；打标签 `v0.1.1` 并创建 GitHub Release
+
 - `apps/qtclass`：**Lite 主题与课时页对齐课程云 Lite 蓝色系**——主题变量改为深蓝 `#10356b`、背景 `#f6f7fb`、边框 `#e4e7ee`，课时页步骤编号、结果块、复制框、kicker、callout、阶段标签去橙色改蓝系；lite CHANGELOG 记入 Unreleased
 
 - `docs/gallery`：**新增代表课时数据结构案例**——`lessons/lesson1-one-line-theme.md` 记录 `data/profile` 课时三件套、`index.json` 字段结构与运行时课程云实体、qtclass 展示投影的映射；移除 `course/big-data-practice.md`
