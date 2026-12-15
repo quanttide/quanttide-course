@@ -4,19 +4,19 @@
 
 ## 阶段 1 · 键统一与一致性守卫（不切底层）
 
-- [ ] **同课异名拍板**：`vibe-coding` 在 Studio 叫「氛围编程」、在 Lite 与课程云叫「AI编程」——确认是否同一门，统一显示名
-- [ ] **同课异键迁移**：Studio 目录的 `prod` 迁到 `production-internship`，同步该课在 `lessons.json` / `cohorts.json` / `examples.json` 的全部引用
-- [ ] **外键改绑键**：`lessons.json` / `cohorts.json` / `examples.json` 的 `course` 从中文课名改为课程云路由短名，改名不再静默断链
-- [ ] **跨文件一致性测试**：同键必同名、外键必在册、两套课程契约（`courses.json` / `lite-courses.json`）的键集为课程云键集子集
-- [ ] **三份清单副本核对**：课程云 OSS、qtclass OSS `course/*.json`、学员站 `catalog.json` 当前格式与合法性（仓内副本含未转义引号、字段已漂移），确认后定唯一下发路径
+- [x] **同课异名拍板**：`vibe-coding` 在 Studio 叫「氛围编程」、在 Lite 与课程云叫「AI编程」——确认是同一门，对外显示名统一「AI编程」（Studio 目录同步；profile 正本保留概念词，展示名以课程云 title 为准）
+- [x] **同课异键迁移**：Studio 目录的 `prod` 迁到 `production-internship`，同步该课在 `lessons.json` / `cohorts.json` / `examples.json` 的全部引用
+- [x] **外键改绑键**：`lessons.json` / `cohorts.json` / `examples.json` 的 `course` 从中文课名改为课程云路由短名，改名不再静默断链
+- [x] **跨文件一致性测试**：同键必同名、外键必在册、两套课程契约（`courses.json` / `lite-courses.json`）的键集为课程云键集子集（`scripts/check-content.py` + provider 夹具测试；云端子集检查需传入拉取的课程云清单）
+- [x] **三份清单副本核对**：确认学员站取课程云清单 `/courses.json`（新契约），仓内 `public/catalog.json` 是忽略的旧模型残留（非法 JSON）；唯一下发路径定为课程云 OSS 清单，qtclass 侧文件为缓存/投影（记录见 `course-model-unification-2026-12-15.md`）
 
 ## 阶段 2 · 落点决策与课程云补齐
 
-- [ ] **展示/编排元数据落点**：`icon` `badge` `meta` `track` `audience` `summary` `modules` `online` 定为应用侧侧车字段，不进课程云 `Course`
-- [ ] **`level` 撞名消除**：课程云的 `level` 是段（通识/学科/领域/职业），qtclass `lite-courses.json` 的 `level` 是难度（入门/实训）——改名或明确映射
-- [ ] **`online` / `status` 落点**：课程云新契约无 `status`，Lite 的 `online: false` 过滤留侧车还是课程云补字段
-- [ ] **微专业选择落点**：课程云 Program 已裁剪，Studio 五门课的微专业路径选择目前只活在 `courses.json` 自身
-- [ ] **课时正文形态取舍**：qtclass 块结构 `steps[].blocks`（note / copy / code / link / image）与课程云 `Scene.body` Markdown 的取舍与转换口径
+- [x] **展示/编排元数据落点**：`icon` `badge` `meta` `track` `audience` `summary` `modules` `online` 定为应用侧侧车字段，不进课程云 `Course`
+- [x] **`level` 撞名消除**：保留 `level` 为标准字段不更名；明确映射——qtclass `track` 对应课程云 `Course.level`（段），qtclass `level` 语义为难度
+- [x] **`online` / `status` 落点**：归应用侧侧车（`online`），课程云不补字段
+- [x] **微专业选择落点**：归应用侧侧车（课程云 Program 已裁剪）
+- [x] **课时正文形态取舍**：内容实体以课程云 `Scene.body` Markdown / 视频场景为正本；qtclass 块结构 `steps[].blocks` 五类为展示投影，不写入课程云模型，回灌时由应用侧转换
 - [ ] **课程云写入面鉴权**：对齐 qtcloud-auth（RS256 验签、`role=admin` 判定），当前 provider CRUD 全公开
 - [ ] **课程云写入校验与 ETag**：键一致性校验、名称冲突 409、ETag 护栏与读缓存失效，对齐 qtclass `content-api-2026-12-14.md` 口径
 - [ ] **课程云发稳定版**：脱离破坏性 beta（beta.1 刚删 Course/Lesson 一批字段），模型稳定是回灌的前置
