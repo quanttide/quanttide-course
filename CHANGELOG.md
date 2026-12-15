@@ -4,6 +4,8 @@
 
 ### 变更
 
+- 移除子模块 `packages/quanttide-docs-toolkit`（与 `domains/quanttide-docs` 同仓多挂载，本仓不再保留），README 子模块清单同步
+
 - 新增子模块 `apps/qtclass`（[quanttide/qtclass](https://github.com/quanttide/qtclass)）——量潮课堂，README 子模块清单同步
 
 - `data/profile`：**发 v0.1.0**——补 `CHANGELOG.md`（首个版本：课程研发档案首次发布，生产实习三文档拆分、DevOps 课时2 迁入、syllabus 新增报名渠道与考核标准），打标签 `v0.1.0` 并创建 GitHub Release

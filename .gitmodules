@@ -43,9 +43,6 @@
 [submodule "data/brochure"]
 	path = data/brochure
 	url = https://github.com/quanttide/quanttide-brochure-of-course-development.git
-[submodule "packages/quanttide-docs-toolkit"]
-	path = packages/quanttide-docs-toolkit
-	url = https://github.com/quanttide/quanttide-docs-toolkit.git
 [submodule "docs/bylaw"]
 	path = docs/bylaw
 	url = https://github.com/quanttide/quanttide-bylaw-of-course-development.git
