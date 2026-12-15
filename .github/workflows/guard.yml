@@ -1,0 +1,27 @@
+name: Guard
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: toolkit 钉版一致
+        run: sh scripts/check-toolkit-pin.sh
+
+      - name: 内容键一致性
+        run: python3 scripts/check-content.py
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/qtclass/src/provider/go.mod
+
+      - name: qtclass provider 测试（含夹具键一致性）
+        working-directory: apps/qtclass/src/provider
+        run: go test ./... -count=1

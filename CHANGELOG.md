@@ -4,6 +4,8 @@
 
 ### 新增
 
+- 统一业务建模 0.3.0 收口：课程云 provider 补写入面鉴权（qtcloud-auth admin）、ETag 护栏、外键/唯一性校验与读缓存，定版 `provider/v0.2.0`；toolkit 定版 `go/v0.1.0`；qtclass provider 回灌为聚合课程云实体 + 应用侧侧车（新布局 `course-meta.json` / `lesson-display.json`），旧课程文件退出事实源；父仓新增 guard CI（钉版一致 + 内容键一致性）
+
 - 统一 qtclass 与 qtcloud-course 业务建模（ROADMAP 0.3.0）：阶段 1 键统一落地——`vibe-coding` 显示名统一「AI编程」、`prod` 迁 `production-internship`、`lessons`/`cohorts`/`examples` 外键改绑课程键；新增 `scripts/check-content.py` 与 provider 夹具一致性测试；阶段 2 决策落文档（元数据/`online`/微专业/课时正文归置，`level` 保留为标准字段并明确映射）
 
 - 统一 provider 数据模型：qtcloud-course provider 钉 toolkit `go/v0.1.0-beta.1`，修课时列表顺序不确定（按 ID 数值升序）、清 `sortOrder` 残留，provider API 文档与 `data-model.md` 同步；`apps/qtclass` 指针同步远端 main（provider 已重写为仓内自持内容服务，不再依赖课程 toolkit，旧 alpha.3 迁移改动作废）

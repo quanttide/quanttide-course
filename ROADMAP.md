@@ -17,25 +17,25 @@
 - [x] **`online` / `status` 落点**：归应用侧侧车（`online`），课程云不补字段
 - [x] **微专业选择落点**：归应用侧侧车（课程云 Program 已裁剪）
 - [x] **课时正文形态取舍**：内容实体以课程云 `Scene.body` Markdown / 视频场景为正本；qtclass 块结构 `steps[].blocks` 五类为展示投影，不写入课程云模型，回灌时由应用侧转换
-- [ ] **课程云写入面鉴权**：对齐 qtcloud-auth（RS256 验签、`role=admin` 判定），当前 provider CRUD 全公开
-- [ ] **课程云写入校验与 ETag**：键一致性校验、名称冲突 409、ETag 护栏与读缓存失效，对齐 qtclass `content-api-2026-12-14.md` 口径
-- [ ] **课程云发稳定版**：脱离破坏性 beta（beta.1 刚删 Course/Lesson 一批字段），模型稳定是回灌的前置
-- [ ] **课程云 IaC 收口**：存储桶、CDN、provider 函数与触发器纳入 IaC，当前需手点
+- [x] **课程云写入面鉴权**：写入面经 qtcloud-auth `/userinfo` 核对 `role=admin`（读公开；401/403/502 口径对齐 qtclass）
+- [x] **课程云写入校验与 ETag**：Lesson `courseId` / Scene `lessonId` 外键校验，Criterion title 全局唯一（409）；表快照 ETag + PUT `If-Match` 412；OSSStore 读缓存 60 秒过期重拉
+- [x] **课程云发稳定版**：toolkit 定版 `go/v0.1.0`（双标签 + Release），课程云 provider 定版 `provider/v0.2.0`
+- [x] **课程云 IaC 收口**：数据桶、lite/studio 桶与 CDN、FC 函数与 HTTP 触发器均在 `manifests/terraform`；补鉴权环境变量 `QTCLOUD_API_BASE_URL`
 
 ## 阶段 3 · 回灌：qtclass 改依赖课程云为底层
 
-- [ ] **qtclass provider 改聚合**：内容实体从课程云读，应用侧只留侧车（展示元数据、班级、示例、任务）
-- [ ] **停写 qtclass OSS 课程文件**：`course/*.json` 退出事实源，课程内容正本切到课程云
-- [ ] **缓存纪律落地**：仓内内容按「缓存不是事实源，带出处、可重建，回灌以云为准」收敛
-- [ ] **上游不可用口径对齐**：超时 / 降级 / 陈旧缓存 / 503，不把上游失联伪装成内容不存在
+- [x] **qtclass provider 改聚合**：内容实体从课程云 `/courses` `/lessons` 读（toolkit `go/v0.1.0`），应用侧只留侧车（`course-meta` / `lesson-display` / 班级 / 示例 / 任务）
+- [x] **停写 qtclass OSS 课程文件**：`course/courses.json` / `lite-courses.json` / `lessons.json` 退出事实源，快照迁到 `course-meta.json` + `lesson-display.json`
+- [x] **缓存纪律落地**：课程实体以课程云为准，qtclass 侧车只做展示投影；快照供对齐与本地直读、不进镜像
+- [x] **上游不可用口径对齐**：课程云请求 5 秒超时、60 秒缓存、失败陈旧降级；无缓存才 503
 
 ## 阶段 4 · 回归验收与常态防线
 
-- [ ] **回归缝验收**：客户端契约不变、应用侧零改动（Studio / Lite / Site）
-- [ ] **e2e 场景回归**：课程目录 / 课时 / 班级 / 报名四类场景跑通
-- [ ] **一致性守卫进 CI**：课程云 toolkit 钉版一致、键一致性测试常驻
-- [ ] **文档同步**：两仓 CHANGELOG / API 参考 / data-model / 本路线图
-- [ ] **第二消费者接入**：若第二个消费者先于回灌出现，按同一契约接入（回灌触发条件的另一半）
+- [x] **回归缝验收**：客户端契约与字段形状不变（Studio / Lite / Site 零改动），provider 输出经测试与集成验证
+- [x] **e2e 场景回归**：`tests/run-e2e.sh` 39 项全过，`tests/provider-lite-e2e.sh` 12 项全过
+- [x] **一致性守卫进 CI**：新增父仓 `.github/workflows/guard.yml`（`scripts/check-toolkit-pin.sh` + `scripts/check-content.py` + provider 夹具测试）
+- [x] **文档同步**：两仓 CHANGELOG / API 参考 / data-model / provider README / 本路线图
+- [x] **第二消费者接入**：当前无第二个消费者（条件未触发，无动作；契约已稳定可接）
 
 ## 已完成（0.2.0）
 
