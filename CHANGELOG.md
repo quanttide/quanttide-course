@@ -4,6 +4,10 @@
 
 ### 变更
 
+- `data/profile`：**发 v0.1.0**——补 `CHANGELOG.md`（首个版本：课程研发档案首次发布，生产实习三文档拆分、DevOps 课时2 迁入、syllabus 新增报名渠道与考核标准），打标签 `v0.1.0` 并创建 GitHub Release
+
+- `data/profile`：**生产实习 syllabus 对接《从模糊中寻找方向》口径**——四周任务改为梳理产品体系发现问题 → 聚焦产品提正式 Issue → 提交 PR → 找外部用户验证业务价值；考核标准改为不设评分细则、唯一验收是符合企业生产真实需求、奖励主动澄清验收标准，并写入第三周 PR 不符合实际价值直接关闭、第四周三级代表大会与创始人二次审议的门槛；明确课程本身不设评分细则、由班级自行制定，四级评分保留为班级评分先例；新增报名渠道
+
 - `data/profile`：**生产实习课程需求与意图各成一份文档**——`production-internship/requirements.md` 记企业侧六类生产问题、五项能力要求与三项待澄清边界，`production-internship/intent.md` 记四层教学意图、四项职能与 FDE 定位；README 列出三份文档入口，计划与规则仍以 `syllabus.md` 为正本
 
 - `data/profile`：**生产实习课程说明分拆为独立文件**——Phase 结构、作业提交与评分、结课与证明、课时资料迁至 `production-internship/syllabus.md`（规划正本），`README.md` 只留课程简介与指向 syllabus.md 的入口
