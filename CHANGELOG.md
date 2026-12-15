@@ -20,6 +20,10 @@
 
 ### 变更
 
+- `apps/qtclass`：**Lite 主题与课时页对齐课程云 Lite 蓝色系**——主题变量改为深蓝 `#10356b`、背景 `#f6f7fb`、边框 `#e4e7ee`，课时页步骤编号、结果块、复制框、kicker、callout、阶段标签去橙色改蓝系；lite CHANGELOG 记入 Unreleased
+
+- `docs/gallery`：**新增代表课时数据结构案例**——`lessons/lesson1-one-line-theme.md` 记录 `data/profile` 课时三件套、`index.json` 字段结构与运行时课程云实体、qtclass 展示投影的映射；移除 `course/big-data-practice.md`
+
 - 移除子模块 `packages/quanttide-docs-toolkit`（与 `domains/quanttide-docs` 同仓多挂载，本仓不再保留），README 子模块清单同步
 
 - 新增子模块 `apps/qtclass`（[quanttide/qtclass](https://github.com/quanttide/qtclass)）——量潮课堂，README 子模块清单同步
