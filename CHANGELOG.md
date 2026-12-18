@@ -20,6 +20,8 @@
 
 ### 变更
 
+- 移除子模块 `apps/qtclass`（[quanttide/qtclass](https://github.com/quanttide/qtclass)）——量潮课堂不再挂在本域，README 子模块清单同步
+
 - `data/profile`：**发 v0.1.1**——清理与平台重合的课程档案（只保留 `production-internship/`），修复 38 个 `index.json` 非法转义；打标签 `v0.1.1` 并创建 GitHub Release
 
 - `apps/qtclass`：**Lite 主题与课时页对齐课程云 Lite 蓝色系**——主题变量改为深蓝 `#10356b`、背景 `#f6f7fb`、边框 `#e4e7ee`，课时页步骤编号、结果块、复制框、kicker、callout、阶段标签去橙色改蓝系；lite CHANGELOG 记入 Unreleased

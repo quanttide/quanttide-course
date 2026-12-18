@@ -103,6 +103,9 @@ def main():
         (QTCLASS_CONTENT, "content 快照", cloud_keys),
         (SAMPLE_CONTENT, "sample-content", sample_keys),
     ]:
+        if not base.exists():
+            print(f"提示: 未找到 {base.relative_to(ROOT)}，跳过 {name} 检查", file=sys.stderr)
+            continue
         errs, keys = check_keyset(base, name, ck)
         errors.extend(errs)
         print(f"{name}: {len(keys)} 个课程键")
