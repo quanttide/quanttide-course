@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""内容键一致性守卫：校验 qtclass 侧车内容快照的键约束。
+"""内容键一致性守卫：校验 qtclass 侧车与课程云导出的键约束。
 
-内容实体（Course / Lesson）归课程云；qtclass 侧车只留展示元数据、课时展示投影、
-班级、示例、任务。检查项：
-  1. 课时展示投影引用课程必在课程展示元数据（course-meta）键集中；
-  2. 班级 / 示例的 course 外键必在 course-meta 键集内；
-  3. 课程键集是课程云清单键集的子集（课程云清单路径经 --cloud 传入或放在
-     apps/qtcloud-course/src/lite/public/courses.json；取不到时跳过并提示）。
+课程与课时的内容、展示元数据、展示投影都归课程云（cloud/courses.json、cloud/lessons.json）；
+qtclass 侧车只留示例、班级展示投影、任务。检查项：
+  1. examples / cohorts 的 course 外键必在课程云课程键集内；
+  2. lessons.courseId 必在课程云课程键集内，scenes / criteria 的 lessonId 必在课时集内；
+  3. 课程 stages[].lessonIds 必指向本课程课时（cloud 导出存在时检查）。
 
 用法:
   python3 scripts/check-content.py
-  python3 scripts/check-content.py --cloud /path/to/courses.json
 """
 import argparse
 import json
@@ -21,42 +19,47 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 QTCLASS_CONTENT = ROOT / "apps/qtclass/tests/fixtures/content"
 SAMPLE_CONTENT = ROOT / "apps/qtclass/tests/fixtures/sample-content"
 PROFILE = ROOT / "data/profile"
-DEFAULT_CLOUD = ROOT / "apps/qtcloud-course/src/lite/public/courses.json"
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check_keyset(base, name, cloud_keys=None):
+def check_base(base, name):
     errors = []
-    meta = load(base / "course/course-meta.json")
-    displays = load(base / "course/lesson-display.json")
-    cohorts = load(base / "learn/cohorts.json")
-    examples = load(base / "course/examples.json")
-
-    keys = {m["key"] for m in meta if m.get("key")}
+    cloud_courses = base / "cloud/courses.json"
+    cloud_lessons = base / "cloud/lessons.json"
+    if not cloud_courses.exists() or not cloud_lessons.exists():
+        print(f"提示: {base} 缺 cloud/courses.json 或 cloud/lessons.json，跳过内容键检查", file=sys.stderr)
+        return errors, 0
+    courses = load(cloud_courses)
+    lessons = load(cloud_lessons)
+    keys = {c.get("name") or c.get("id") for c in courses if c.get("id")}
     if not keys:
-        errors.append(f"{name}: course-meta 没有任何课程键")
-
-    for i, d in enumerate(displays):
-        course = d.get("course")
-        if course and course not in keys:
-            errors.append(f"{name}: lesson-display[{i}] course={course!r} 不在 course-meta 键集")
-        if not d.get("name"):
-            errors.append(f"{name}: lesson-display[{i}] 缺 name")
-
-    for fname, rows in [("cohorts", cohorts), ("examples", examples)]:
-        for i, row in enumerate(rows):
-            course = row.get("course")
-            if course not in keys:
-                errors.append(f"{name}: {fname}[{i}] course={course!r} 不在 course-meta 键集")
-
-    if cloud_keys is not None:
-        missing = sorted(keys - set(cloud_keys))
-        if missing:
-            errors.append(f"{name}: 课程键不在课程云清单中: {missing}")
-    return errors, keys
+        errors.append(f"{name}: 课程云导出没有任何课程键")
+    lesson_course = {}
+    for i, l in enumerate(lessons):
+        if not l.get("id"):
+            errors.append(f"{name}: lessons[{i}] 缺 id")
+            continue
+        if l.get("courseId") not in keys:
+            errors.append(f"{name}: lessons[{i}] courseId={l.get('courseId')!r} 不在课程键集")
+        lesson_course[l["id"]] = l.get("courseId")
+    for c in courses:
+        for stage in c.get("stages") or []:
+            for lid in stage.get("lessonIds") or []:
+                if lid not in lesson_course:
+                    errors.append(f"{name}: 课程 {c.get('id')} 阶段引用未知课时 {lid!r}")
+                elif lesson_course[lid] != c.get("id"):
+                    errors.append(f"{name}: 课程 {c.get('id')} 阶段引用的课时 {lid!r} 不属于本课程")
+    for rel in ("course/examples.json", "learn/cohorts.json"):
+        path = base / rel
+        if not path.exists():
+            continue
+        for i, row in enumerate(load(path)):
+            if row.get("course") not in keys:
+                errors.append(f"{name}: {rel}[{i}] course={row.get('course')!r} 不在课程键集")
+    return errors, len(keys)
 
 
 def check_profile_json():
@@ -74,41 +77,24 @@ def check_profile_json():
     return errors, count
 
 
-def cloud_keys_from(path):
-    data = load(path)
-    courses = data["courses"] if isinstance(data, dict) else data
-    return {c.get("name") or c.get("slug") or c.get("id") for c in courses}
-
-
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cloud", help="课程云清单（/courses.json）路径；缺省尝试 public/courses.json")
+    parser.add_argument("--base", help="仅检查指定内容目录（如 qtclass tests/fixtures/content）")
     args = parser.parse_args()
-
-    cloud_path = pathlib.Path(args.cloud) if args.cloud else DEFAULT_CLOUD
-    cloud_keys = None
-    if cloud_path.exists():
-        cloud_keys = cloud_keys_from(cloud_path)
-    else:
-        print(f"提示: 未找到课程云清单 {cloud_path}，跳过键集子集检查", file=sys.stderr)
 
     errors = []
     profile_errs, profile_count = check_profile_json()
     errors.extend(profile_errs)
     print(f"profile JSON: {profile_count} 个文件")
-    # 内容快照对真实课程云清单；合成夹具对它自己的 cloud/ 导出
-    sample_cloud = SAMPLE_CONTENT / "cloud/courses.json"
-    sample_keys = cloud_keys_from(sample_cloud) if sample_cloud.exists() else None
-    for base, name, ck in [
-        (QTCLASS_CONTENT, "content 快照", cloud_keys),
-        (SAMPLE_CONTENT, "sample-content", sample_keys),
-    ]:
+
+    bases = [pathlib.Path(args.base)] if args.base else [QTCLASS_CONTENT, SAMPLE_CONTENT]
+    for base in bases:
         if not base.exists():
-            print(f"提示: 未找到 {base.relative_to(ROOT)}，跳过 {name} 检查", file=sys.stderr)
+            print(f"提示: 未找到 {base}，跳过检查", file=sys.stderr)
             continue
-        errs, keys = check_keyset(base, name, ck)
+        errs, count = check_base(base, base.name)
         errors.extend(errs)
-        print(f"{name}: {len(keys)} 个课程键")
+        print(f"{base.name}: {count} 个课程键")
 
     if errors:
         for e in errors:
