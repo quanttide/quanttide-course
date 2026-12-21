@@ -4,6 +4,7 @@
 
 ### 新增
 
+- 课程云 provider：课程实体新增 `examples`（课程详情页示例：`title` / `action` / `url` / `note`，原 qtclass 侧车 `course/examples.json` 归位课程云）
 - 课程云存储作为内容唯一事实源落地：qtclass `provider/v0.3.0` + `lite/v0.5.9` + `studio/v0.2.4` 同批发布并上线——qtclass 经 qtcloud-course API（`/courses` `/lessons`）读取内容实体，qtclass 桶只留应用侧侧车/班级/报名/任务；线上 `/qtclass/content` 5 课 / 24 课时、`/courses` 3 课；qtclass 桶旧 `course/{courses,lite-courses,lessons}.json` 与课程云桶旧 `source/` 素材归档后清理（备份 `_backup/2026-12-15/`）
 - 数据维护链路收口：课程云 `deploy-provider.yml` 去掉自动 `seed --overwrite`（tag 只发服务）；`data/profile` 38 个非法 JSON 转义修复，`scripts/check-content.py` 增加档案 JSON 校验；qtclass 测试夹具与文档同步新模型
 
