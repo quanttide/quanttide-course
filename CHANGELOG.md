@@ -111,6 +111,7 @@
 - `apps/qtcloud-course`：AI创意 课件指针改指课时1（`courses/vibe-creating/lessons/lesson1-hello-world.html`），summary/modules 同步为新产线四步
 
 - 移除子模块关联 `apps/qtclass`（quanttide/qtclass）：学员端不再挂在本域，课程未来先上架 `qtcloud-course-lite` 预览
+- 移出重复技能 `.agents/skills/devops-release`：唯一正本在 qtcloud-github 仓 `assets/skills/qtcloud-github-release/`
 - 实验室子模块改名：`examples/default` → `examples/quanttide-course-lab`（仓 quanttide-laboratory-of-course-development → quanttide-course-lab）
 
 
